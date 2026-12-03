@@ -10,9 +10,12 @@
 <meta property="og:title" content="You know what date it is today?">
 <meta property="og:description" content="Tap to find out 🤎">
 <meta name="theme-color" content="#1c110c">
+<link rel="preload" as="image" href="me-sweater.jpg">
+<link rel="preload" as="image" href="couple.jpg">
+<link rel="preload" as="image" href="her-sweater.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{ --cream:#f2e6d6; --caramel:#c08a5c; --red:#a8323a; --deep:#3a2418; }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -21,8 +24,7 @@
     position:fixed;inset:0;
     background:radial-gradient(ellipse 75% 55% at 50% 44%, #4a2f22 0%, #2a1912 55%, #150c08 100%);
     color:var(--cream);font-family:'Jost',-apple-system,sans-serif;
-    -webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;
-    touch-action:manipulation;
+    -webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;touch-action:manipulation;
   }
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;box-shadow:inset 0 0 140px rgba(0,0,0,.55)}
   .fall{position:fixed;top:-70px;left:0;pointer-events:none;will-change:transform;backface-visibility:hidden}
@@ -30,48 +32,43 @@
   .fall.ambient{z-index:1;opacity:.5}
   .fall.burst{z-index:6}
 
-  /* ---------- Intro ---------- */
-  #intro{
-    position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:32px;text-align:center;
-    padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
-  }
+  /* intro */
+  #intro{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;text-align:center;
+    padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
   .orn{color:var(--caramel);letter-spacing:.6em;font-size:11px;opacity:0}
-  h1{
-    font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;
-    font-size:clamp(32px,8.6vw,56px);line-height:1.15;margin:0;max-width:640px;opacity:0;
-  }
-  .date-btn{
-    -webkit-appearance:none;appearance:none;border:none;cursor:pointer;padding:0;width:148px;border-radius:18px;overflow:hidden;
-    background:var(--cream);opacity:0;
-    box-shadow:0 22px 48px rgba(0,0,0,.5),0 0 0 6px rgba(192,138,92,.12);
-  }
+  h1{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(32px,8.6vw,56px);line-height:1.15;margin:0;max-width:640px;opacity:0}
+  .date-btn{-webkit-appearance:none;appearance:none;border:none;cursor:pointer;padding:0;width:148px;border-radius:18px;overflow:hidden;background:var(--cream);opacity:0;
+    box-shadow:0 22px 48px rgba(0,0,0,.5),0 0 0 6px rgba(192,138,92,.12)}
   .date-btn .m{display:block;background:var(--red);color:#f7e9dc;font:500 12px 'Jost',sans-serif;letter-spacing:.42em;text-indent:.42em;padding:11px 0 10px}
   .date-btn .d{display:block;font:600 82px/1 'Cormorant Garamond',Georgia,serif;color:var(--deep);padding:10px 0 4px}
   .date-btn .y{display:block;font:400 10px 'Jost',sans-serif;letter-spacing:.38em;text-indent:.38em;color:#8a6a55;padding-bottom:14px}
   .hint{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:#c9b29a;opacity:0}
 
-  /* ---------- Stage ---------- */
-  #stage{
-    position:fixed;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;
-    padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));opacity:0;
-  }
-  #caption{
-    font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;
-    font-size:clamp(21px,5.6vw,30px);line-height:1.25;text-align:center;max-width:520px;
-    min-height:2.6em;margin:0;display:flex;align-items:center;justify-content:center;padding:0 8px;
-  }
-  #scene{width:min(94vw,500px);height:56vh;height:min(56dvh,500px);overflow:visible;display:block}
-  .lbl{font:italic 500 17px 'Cormorant Garamond',Georgia,serif;fill:#d9c2a0;text-anchor:middle}
-  #final{text-align:center;opacity:0;min-height:128px;padding-top:2px}
+  /* stage */
+  #stage{position:fixed;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;
+    padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));opacity:0}
+  #caption{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(21px,5.6vw,30px);line-height:1.25;text-align:center;
+    max-width:520px;min-height:2.6em;margin:0 0 10px;display:flex;align-items:center;justify-content:center;padding:0 8px}
+  #view{position:relative;width:min(92vw,480px);height:56vh;height:min(56dvh,560px)}
+  #scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  #photo{position:absolute;inset:0;border-radius:20px;overflow:hidden;opacity:0;
+    box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(242,230,214,.08);background:#2a1912;transform:translateZ(0)}
+  #cam{position:absolute;left:0;top:0;width:1408px;height:768px;transform-origin:0 0;will-change:transform}
+  #cam img{position:absolute;inset:0;width:1408px;height:768px;display:block}
+  #p0,#p2{opacity:0}
+  .ns{position:absolute;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;color:#c4202e;
+    font-size:18px;letter-spacing:.6px;opacity:0;text-shadow:0 0 2px rgba(255,236,214,.45),0 1px 1px rgba(0,0,0,.25);transform:translate(-50%,-50%)}
+  #fold{position:absolute;width:118px;height:104px;left:0;top:0;opacity:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+  .heart{position:absolute;left:0;top:0;width:18px;height:18px;opacity:0}
+  #photo::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:20px;
+    background:radial-gradient(ellipse at center, transparent 60%, rgba(20,10,6,.35) 100%)}
+  #final{text-align:center;opacity:0;min-height:120px;padding-top:12px}
   #final h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(30px,8vw,44px);margin:0 0 4px}
   #final h2 em{color:#d9666d;font-weight:500}
   #final p{margin:0 auto;max-width:420px;font-weight:300;font-size:15px;line-height:1.55;color:#e2d2bf}
-  #again{
-    -webkit-appearance:none;appearance:none;margin-top:14px;background:none;border:1px solid rgba(192,138,92,.55);color:#d9c2a0;
-    font:400 11px 'Jost',sans-serif;letter-spacing:.32em;text-transform:uppercase;padding:11px 20px;border-radius:999px;cursor:pointer;
-  }
-  @media (max-height:640px){ #scene{height:50vh;height:50dvh} #final{min-height:116px} }
+  #again{-webkit-appearance:none;appearance:none;margin-top:12px;background:none;border:1px solid rgba(192,138,92,.55);color:#d9c2a0;
+    font:400 11px 'Jost',sans-serif;letter-spacing:.32em;text-transform:uppercase;padding:11px 20px;border-radius:999px;cursor:pointer}
+  @media (max-height:680px){ #view{height:50vh;height:50dvh} #final{min-height:108px} }
 </style>
 </head>
 <body>
@@ -87,86 +84,73 @@
 
 <section id="stage">
   <div id="caption"></div>
-  <svg id="scene" viewBox="-200 70 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <defs>
-      <pattern id="knitPat" width="8" height="8" patternUnits="userSpaceOnUse">
-        <rect width="8" height="8" fill="#8b5a3c"/>
-        <path d="M0,1 L4,7 L8,1" stroke="#76492f" stroke-width="1.5" fill="none"/>
-      </pattern>
-      <pattern id="ribPat" width="5" height="20" patternUnits="userSpaceOnUse">
-        <rect width="5" height="20" fill="#6e4329"/>
-        <line x1="2.5" y1="0" x2="2.5" y2="20" stroke="#57331f" stroke-width="1.4"/>
-      </pattern>
-      <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#fff" stop-opacity=".07"/>
-        <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
-        <stop offset="1" stop-color="#000" stop-opacity=".28"/>
-      </linearGradient>
-      <radialGradient id="spot" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#6b4532" stop-opacity=".55"/>
-        <stop offset="100%" stop-color="#6b4532" stop-opacity="0"/>
-      </radialGradient>
-      <clipPath id="knitClip"><rect id="knitRect" x="-130" y="322" width="260" height="0"/></clipPath>
-      <clipPath id="initClip"><rect id="initRect" x="-30" y="190" width="0" height="30"/></clipPath>
-    </defs>
-
-    <ellipse cx="0" cy="436" rx="190" ry="26" fill="url(#spot)"/>
-
-    <!-- knitting -->
-    <g id="knit" opacity="0">
-      <path id="ghost" d="M-50,150 L-25,140 Q0,158 25,140 L50,150 L100,190 L85,215 L55,195 L55,320 L-55,320 L-55,195 L-85,215 L-100,190 Z"
-            fill="none" stroke="#c08a5c" stroke-width="1.4" stroke-dasharray="5 6" opacity=".7"/>
-      <g clip-path="url(#knitClip)">
-        <path d="M-50,150 L-25,140 Q0,158 25,140 L50,150 L100,190 L85,215 L55,195 L55,320 L-55,320 L-55,195 L-85,215 L-100,190 Z" fill="url(#knitPat)"/>
-        <path d="M-50,150 L-25,140 Q0,158 25,140 L50,150 L100,190 L85,215 L55,195 L55,320 L-55,320 L-55,195 L-85,215 L-100,190 Z" fill="url(#shade)"/>
-        <path d="M100,190 L85,215 L79,211 L94,186 Z M-100,190 L-85,215 L-79,211 L-94,186 Z" fill="#6e4329"/>
-        <rect x="-55" y="244" width="110" height="13" fill="#a8323a"/>
-        <g id="bandDots" fill="#f2e6d6" opacity=".85"></g>
-        <rect x="-55" y="303" width="110" height="17" fill="url(#ribPat)"/>
-        <path d="M-25,140 Q0,162 25,140" stroke="#6e4329" stroke-width="7" fill="none" stroke-linecap="round"/>
-      </g>
-      <g clip-path="url(#initClip)">
-        <text x="0" y="214" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="24" letter-spacing="2" fill="#f2e6d6">NS</text>
-      </g>
-      <g id="needles" transform="translate(0,322)">
-        <g id="needleInner">
-          <line x1="-74" y1="-12" x2="14" y2="5" stroke="#e3cfae" stroke-width="3" stroke-linecap="round"/>
-          <line x1="74" y1="-12" x2="-14" y2="5" stroke="#e3cfae" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="-76" cy="-12" r="4.5" fill="#a8323a"/><circle cx="76" cy="-12" r="4.5" fill="#a8323a"/>
+  <div id="view">
+    <svg id="scene" viewBox="-160 110 320 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <pattern id="knitPat" width="7" height="7" patternUnits="userSpaceOnUse">
+          <rect width="7" height="7" fill="#8b5a3c"/><path d="M0,1 L3.5,6 L7,1" stroke="#77492f" stroke-width="1.3" fill="none"/>
+        </pattern>
+        <pattern id="ribPat" width="4" height="20" patternUnits="userSpaceOnUse">
+          <rect width="4" height="20" fill="#6e4329"/><line x1="2" y1="0" x2="2" y2="20" stroke="#583420" stroke-width="1.2"/>
+        </pattern>
+        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
+        </linearGradient>
+        <clipPath id="knitClip"><rect id="knitRect" x="-130" y="300" width="260" height="0"/></clipPath>
+        <clipPath id="initClip"><rect id="initRect" x="14" y="166" width="0" height="20"/></clipPath>
+      </defs>
+      <g id="knit" opacity="0">
+        <path id="ghost" d="M-48,150 L-24,140 Q0,157 24,140 L48,150 L96,186 L82,210 L54,192 L54,296 L-54,296 L-54,192 L-82,210 L-96,186 Z"
+              fill="none" stroke="#c08a5c" stroke-width="1.3" stroke-dasharray="5 6" opacity=".7"/>
+        <g clip-path="url(#knitClip)">
+          <path d="M-48,150 L-24,140 Q0,157 24,140 L48,150 L96,186 L82,210 L54,192 L54,296 L-54,296 L-54,192 L-82,210 L-96,186 Z" fill="url(#knitPat)"/>
+          <path d="M-48,150 L-24,140 Q0,157 24,140 L48,150 L96,186 L82,210 L54,192 L54,296 L-54,296 L-54,192 L-82,210 L-96,186 Z" fill="url(#shade)"/>
+          <path d="M96,186 L82,210 L76,206 L90,182 Z M-96,186 L-82,210 L-76,206 L-90,182 Z" fill="#6e4329"/>
+          <rect x="-54" y="282" width="108" height="14" fill="url(#ribPat)"/>
+          <path d="M-24,140 Q0,160 24,140" stroke="#6e4329" stroke-width="6" fill="none" stroke-linecap="round"/>
         </g>
+        <g clip-path="url(#initClip)">
+          <text x="28" y="181" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#cf2f3c">NS</text>
+        </g>
+        <g id="needles" transform="translate(0,300)">
+          <g id="needleInner">
+            <line x1="-70" y1="-11" x2="13" y2="5" stroke="#e3cfae" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="70" y1="-11" x2="-13" y2="5" stroke="#e3cfae" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="-72" cy="-11" r="4" fill="#a8323a"/><circle cx="72" cy="-11" r="4" fill="#a8323a"/>
+          </g>
+        </g>
+        <path id="yarn" d="" stroke="#a87250" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <g transform="translate(118,312)"><circle r="17" fill="#8b5a3c"/>
+          <path d="M-15,-6 Q0,-17 15,-4 M-16,2 Q0,-9 16,4 M-12,10 Q0,0 12,12 M-6,-16 Q7,0 -2,16" stroke="rgba(0,0,0,.25)" stroke-width="1.4" fill="none"/></g>
+        <g transform="translate(88,322)"><circle r="11" fill="#a8323a"/>
+          <path d="M-9,-3 Q0,-10 9,-2 M-10,2 Q0,-5 10,3 M-7,7 Q0,1 7,8" stroke="rgba(0,0,0,.25)" stroke-width="1.2" fill="none"/></g>
       </g>
-      <path id="yarn" d="" stroke="#a87250" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <g id="balls">
-        <g transform="translate(132,412)"><circle r="21" fill="#8b5a3c"/>
-          <path d="M-18,-7 Q0,-20 18,-5 M-20,3 Q0,-10 20,5 M-15,13 Q0,1 15,15 M-7,-20 Q8,0 -3,20" stroke="rgba(0,0,0,.25)" stroke-width="1.6" fill="none"/></g>
-        <g transform="translate(96,424)"><circle r="14" fill="#a8323a"/>
-          <path d="M-12,-4 Q0,-13 12,-3 M-13,3 Q0,-6 13,4 M-9,9 Q0,1 9,10" stroke="rgba(0,0,0,.25)" stroke-width="1.4" fill="none"/></g>
-      </g>
-    </g>
+    </svg>
 
-    <g id="worn" opacity="0"><g id="wornBody"></g></g>
-    <g id="hug" opacity="0"><g id="hugBody"></g></g>
-
-    <g id="give" opacity="0">
-      <g transform="translate(-95,0)">
-        <g id="meGive"></g>
-        <g id="meAfter" opacity="0"></g>
-      </g>
-      <g transform="translate(95,0)">
-        <g id="herShirt"></g>
-        <g id="herSweater" opacity="0"></g>
-      </g>
-      <g id="gift" opacity="0">
-        <rect x="-22" y="-18" width="44" height="36" rx="5" fill="url(#knitPat)"/>
-        <rect x="-3" y="-18" width="6" height="36" fill="#a8323a"/>
-        <rect x="-22" y="-3" width="44" height="6" fill="#a8323a"/>
-        <path d="M0,-18 C-15,-33 -22,-15 0,-18 C22,-15 15,-33 0,-18Z" fill="#c0404a"/>
-      </g>
-      <text class="lbl" x="-95" y="462" id="lblMe" opacity="0">me</text>
-      <text class="lbl" x="95" y="462" id="lblYou" opacity="0">you</text>
-    </g>
-    <g id="fx"></g>
-  </svg>
+    <div id="photo">
+      <div id="cam">
+        <img id="p1" src="me-sweater.jpg" alt="">
+        <img id="p0" src="couple.jpg" alt="">
+        <img id="p2" src="her-sweater.jpg" alt="">
+        <div class="ns" id="nsMe" style="left:702px;top:226px">NS</div>
+        <div class="ns" id="nsHer" style="left:868px;top:286px;font-size:15px">NS</div>
+        <svg id="fold" viewBox="0 0 118 104">
+          <defs>
+            <pattern id="fk" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#8b5a3c"/><path d="M0,1 L3.5,6 L7,1" stroke="#77492f" stroke-width="1.3" fill="none"/></pattern>
+            <pattern id="fr" width="4" height="20" patternUnits="userSpaceOnUse"><rect width="4" height="20" fill="#6e4329"/><line x1="2" y1="0" x2="2" y2="20" stroke="#583420" stroke-width="1.2"/></pattern>
+            <linearGradient id="fs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+          </defs>
+          <rect x="3" y="3" width="112" height="98" rx="10" fill="url(#fk)"/>
+          <path d="M3,36 L115,36" stroke="#6e4329" stroke-width="2"/>
+          <path d="M40,3 Q59,20 78,3" stroke="#6e4329" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <rect x="3" y="84" width="112" height="17" rx="4" fill="url(#fr)"/>
+          <rect x="3" y="3" width="112" height="98" rx="10" fill="url(#fs)"/>
+          <text x="88" y="58" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="600" font-size="13" fill="#cf2f3c">NS</text>
+        </svg>
+        <div id="hearts"></div>
+      </div>
+    </div>
+  </div>
 
   <div id="final">
     <h2>Happy <em>December 3rd</em></h2>
@@ -178,140 +162,18 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const SPEED = 1.3;
-const SVGNS = 'http://www.w3.org/2000/svg';
-const HAIR = '#1e120d';
-const HEART = 'M0,10 C-15,-1 -11,-12 0,-5 C11,-12 15,-1 0,10Z';
 gsap.config({ force3D: true });
 gsap.ticker.lagSmoothing(500, 33);
-
-(() => { let s=''; for (let x=-50; x<=50; x+=8) s += `<circle cx="${x}" cy="250.5" r="1.7"/>`;
-  document.getElementById('bandDots').innerHTML = s; })();
-
-/* ================= character builder ================= */
-function person(o) {
-  const { she=false, skin, sweater=false, shirt, pose='down', tilt=0, look=0, closed=false, extra='' } = o;
-  const SX = she ? 31 : 36;                       // shoulder x
-  const torsoFill = sweater ? 'url(#knitPat)' : shirt;
-  const sleeve = sweater ? 'url(#knitPat)' : shirt;
-  const torso = she
-    ? 'M-33,172 Q-33,159 -21,157 L-11,155 Q0,163 11,155 L21,157 Q33,159 33,172 L30,238 Q27,272 33,318 Q0,325 -33,318 Q-27,272 -30,238 Z'
-    : 'M-40,171 Q-40,158 -26,156 L-12,154 Q0,163 12,154 L26,156 Q40,158 40,171 L36,318 Q0,325 -36,318 Z';
-  let g = `<ellipse cx="0" cy="437" rx="${she?36:42}" ry="6" fill="#000" opacity=".35"/>`;
-
-  if (she) g += `<path d="M-30,110 C-37,72 37,72 30,110 C37,150 43,190 39,216 C20,225 -20,225 -39,216 C-43,190 -37,150 -30,110Z" fill="${HAIR}"/>`;
-
-  // legs + shoes
-  if (she) {
-    g += `<path d="M-25,300 L-4,300 L-6,410 L-21,410 Z M25,300 L4,300 L6,410 L21,410 Z" fill="#3b2a26"/>
-          <path d="M-22,398 L-5,398 L-5,432 Q-5,439 -11,439 L-31,439 Q-32,431 -22,428 Z M22,398 L5,398 L5,432 Q5,439 11,439 L31,439 Q32,431 22,428 Z" fill="#5a3a28"/>`;
-  } else {
-    g += `<path d="M-31,300 L-5,300 L-7,426 L-26,426 Z M31,300 L5,300 L7,426 L26,426 Z" fill="#3f2a22"/>
-          <path d="M-31,300 L-5,300 L-7,426 L-26,426 Z M31,300 L5,300 L7,426 L26,426 Z" fill="url(#shade)"/>
-          <path d="M-28,423 Q-31,434 -40,437 Q-41,440 -36,440 L-6,440 Q-3,432 -7,423 Z M28,423 Q31,434 40,437 Q41,440 36,440 L6,440 Q3,432 7,423 Z" fill="#17100c"/>`;
-  }
-
-  // neck
-  g += `<rect x="-7.5" y="128" width="15" height="34" rx="6" fill="${skin}"/>
-        <rect x="-7.5" y="138" width="15" height="10" fill="#000" opacity=".12"/>`;
-
-  // torso
-  g += `<path d="${torso}" fill="${torsoFill}"/><path d="${torso}" fill="url(#shade)"/>`;
-  if (sweater) {
-    let dots=''; for (let x=-28; x<=28; x+=8) dots += `<circle cx="${x}" cy="252.5" r="1.6"/>`;
-    g += `<rect x="${she?-29:-37}" y="247" width="${she?58:74}" height="11" fill="#a8323a"/>
-          <g fill="#f2e6d6" opacity=".85">${dots}</g>
-          <path d="M${she?-33:-36},302 L${she?33:36},302 L${she?33:36},318 Q0,325 ${she?-33:-36},318 Z" fill="url(#ribPat)"/>
-          <text x="0" y="${she?214:212}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="${she?17:18}" letter-spacing="1.5" fill="#f2e6d6">NS</text>
-          <path d="M-13,156 Q0,171 13,156" stroke="#6e4329" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-  } else {
-    g += `<path d="M-11,155 Q0,167 11,155" stroke="rgba(0,0,0,.2)" stroke-width="2" fill="none"/>`;
-    if (!she) g += `<circle cx="0" cy="175" r="1.6" fill="rgba(0,0,0,.25)"/><circle cx="0" cy="186" r="1.6" fill="rgba(0,0,0,.25)"/>`;
-  }
-
-  // head
-  const eyes = closed
-    ? `<path d="M-14,114 Q-10,118 -6,114 M6,114 Q10,118 14,114" stroke="#24140e" stroke-width="2" fill="none" stroke-linecap="round"/>`
-    : `<g class="eyes"><ellipse cx="${-10+look}" cy="114" rx="2.7" ry="3.4" fill="#24140e"/><ellipse cx="${10+look}" cy="114" rx="2.7" ry="3.4" fill="#24140e"/>
-         <circle cx="${-9+look}" cy="112.7" r=".95" fill="#fff"/><circle cx="${11+look}" cy="112.7" r=".95" fill="#fff"/></g>`;
-  let head = `<ellipse cx="-24.5" cy="117" rx="4" ry="7" fill="${skin}"/><ellipse cx="24.5" cy="117" rx="4" ry="7" fill="${skin}"/>
-    <path d="M-25,108 C-25,86 25,86 25,108 C25,131 13,143 0,143 C-13,143 -25,131 -25,108Z" fill="${skin}"/>
-    <path d="M-25,108 C-25,86 25,86 25,108 C25,131 13,143 0,143 C-13,143 -25,131 -25,108Z" fill="url(#shade)" opacity=".7"/>
-    ${eyes}
-    <path d="M-15,${she?105:104} Q-10,${she?101.5:101} -5,${she?103.5:103} M5,${she?103.5:103} Q10,${she?101.5:101} 15,${she?105:104}" stroke="#2a1810" stroke-width="${she?1.6:2.3}" fill="none" stroke-linecap="round"/>
-    <path d="M0,117 Q-2.5,124 1,125" stroke="rgba(70,35,22,.45)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    <circle cx="-16" cy="124" r="4.5" fill="#c0404a" opacity="${she?.26:.14}"/><circle cx="16" cy="124" r="4.5" fill="#c0404a" opacity="${she?.26:.14}"/>`;
-  head += she
-    ? `<path d="M-6,131 Q0,136 6,131 Q0,133 -6,131Z" fill="#a8424a" stroke="#a8424a" stroke-width="1.2" stroke-linejoin="round"/>
-       ${closed?'':'<path d="M-14,111 l-2.5,-1.6 M14,111 l2.5,-1.6" stroke="#24140e" stroke-width="1.3" stroke-linecap="round"/>'}
-       <path d="M-27,120 C-31,82 31,78 27,112 C20,95 6,89 -5,96 C-15,103 -21,111 -27,120Z" fill="${HAIR}"/>
-       <path d="M-12,86 Q2,82 14,89" stroke="#fff" stroke-opacity=".12" stroke-width="2" fill="none" stroke-linecap="round"/>
-       <circle cx="-25" cy="127" r="1.8" fill="#c0404a"/>`
-    : `<path d="M-6,131 Q0,135.5 6,131" stroke="#6b2c25" stroke-width="2" fill="none" stroke-linecap="round"/>
-       <path d="M-27,112 C-31,80 -10,72 4,74 C23,75 33,88 27,112 C25,100 22,95 17,94 C8,98 -6,96 -16,91 C-20,98 -24,104 -27,112Z" fill="${HAIR}"/>
-       <path d="M-10,81 Q4,76 17,83" stroke="#fff" stroke-opacity=".12" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-  g += `<g transform="rotate(${tilt} 0 140)">${head}</g>`;
-
-  // hair strand over the shoulder (her)
-  if (she) g += `<path d="M22,112 C34,150 34,182 27,206 C22,186 21,154 16,120 Z" fill="${HAIR}"/>`;
-
-  g += extra;
-
-  // arms
-  const s = SX;
-  const A = {
-    down:  [[`M${-s},170 C${-s-10},205 ${-s-12},245 ${-s-8},280`, -s-8, 291, 0],
-            [`M${s},170 C${s+10},205 ${s+12},245 ${s+8},280`, s+8, 291, 0]],
-    hug:   [[`M${-s},170 C${-s-14},210 ${-s-6},240 -14,240 L18,236`, 25, 235, 80],
-            [`M${s},170 C${s+14},214 ${s+6},254 14,254 L-18,250`, -25, 249, -80]],
-    giveR: [[`M${-s},170 C${-s-10},205 ${-s-12},245 ${-s-8},280`, -s-8, 291, 0],
-            [`M${s},170 C${s+18},190 ${s+28},212 ${s+26},228`, s+26, 238, -10]],
-    giveL: [[`M${-s},170 C${-s-18},190 ${-s-28},212 ${-s-26},228`, -s-26, 238, 10],
-            [`M${s},170 C${s+10},205 ${s+12},245 ${s+8},280`, s+8, 291, 0]],
-  }[pose];
-  for (const [d, hx, hy, rot] of A) {
-    const ex = d.split(' ').pop().replace(/^[A-Z]/,'').split(',');   // arm end point
-    g += `<path d="${d}" stroke="${sleeve}" stroke-width="${she?15:17}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-    if (sweater) g += `<circle cx="${ex[0]}" cy="${ex[1]}" r="${she?8:9}" fill="#6e4329"/>`;
-    g += `<ellipse cx="${hx}" cy="${hy}" rx="${she?6.5:7.5}" ry="${she?8:9}" transform="rotate(${rot} ${hx} ${hy})" fill="${skin}"/>`;
-  }
-  return g;
-}
-
-const ME  = { skin:'#c68d64' };
-const HER = { skin:'#d29b74', she:true };
-const FOLD = `<g><rect x="-33" y="188" width="66" height="62" rx="8" fill="url(#knitPat)"/>
-  <rect x="-33" y="188" width="66" height="62" rx="8" fill="url(#shade)"/>
-  <text x="0" y="210" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="14" letter-spacing="1" fill="#f2e6d6">NS</text>
-  <rect x="-33" y="219" width="66" height="9" fill="#a8323a"/></g>`;
-
 const $ = id => document.getElementById(id);
-$('wornBody').innerHTML   = person({ ...ME, sweater:true });
-$('hugBody').innerHTML    = person({ ...ME, shirt:'#e6d5bf', pose:'hug', tilt:6, closed:true, extra:FOLD });
-$('meGive').innerHTML     = person({ ...ME, shirt:'#e6d5bf', pose:'giveR', tilt:4, look:2 });
-$('meAfter').innerHTML    = person({ ...ME, shirt:'#e6d5bf', tilt:5, look:2 });
-$('herShirt').innerHTML   = person({ ...HER, shirt:'#c99a8a', pose:'giveL', tilt:-4, look:-2 });
-$('herSweater').innerHTML = person({ ...HER, sweater:true, pose:'hug', tilt:-6, closed:true });
-
-/* blinking */
-gsap.utils.toArray('.eyes').forEach((e, i) => {
-  gsap.timeline({ repeat:-1, repeatDelay:2.6 + i * .7, delay:1 + i * .4 })
-    .to(e, { scaleY:.1, transformOrigin:'50% 50%', duration:.07 })
-    .to(e, { scaleY:1, duration:.09 });
-});
-
-/* ================= falling flowers & wool ================= */
 const rand = (a,b) => a + Math.random()*(b-a);
 const pick = a => a[Math.floor(Math.random()*a.length)];
+
 const ART = {
   flower: c => { let s='<svg viewBox="-20 -20 40 40">'; for (let i=0;i<5;i++) s+=`<ellipse cx="0" cy="-9" rx="6.5" ry="9.5" fill="${c}" transform="rotate(${i*72})"/>`; return s+'<circle r="4.6" fill="#d4a373"/></svg>'; },
   wool: c => `<svg viewBox="-20 -20 40 40"><circle r="17" fill="${c}"/><path d="M-15,-6 Q0,-17 15,-4 M-16,2 Q0,-9 16,4 M-13,10 Q0,0 13,12 M-6,-16 Q7,0 -2,16" stroke="rgba(0,0,0,.25)" stroke-width="1.6" fill="none"/></svg>`,
   petal: c => `<svg viewBox="-10 -10 20 20"><path d="M0,-9 C7,-4 6,6 0,9 C-6,6 -7,-4 0,-9Z" fill="${c}"/></svg>`
 };
-const COLORS = {
-  flower:['#a8323a','#c0404a','#c08a5c','#e6d5bf','#8b5a3c'],
-  wool:['#8b5a3c','#a8323a','#c08a5c','#6e4329'],
-  petal:['#a8323a','#c0404a','#b5654f']
-};
+const COLORS = { flower:['#a8323a','#c0404a','#c08a5c','#e6d5bf','#8b5a3c'], wool:['#8b5a3c','#a8323a','#c08a5c','#6e4329'], petal:['#a8323a','#c0404a','#b5654f'] };
 function drop(kind, cls) {
   const el = document.createElement('div');
   el.className = 'fall ' + cls;
@@ -319,32 +181,46 @@ function drop(kind, cls) {
   el.style.width = el.style.height = size + 'px';
   el.innerHTML = ART[kind](pick(COLORS[kind]));
   document.body.appendChild(el);
-  const W = window.innerWidth, H = window.innerHeight;
-  const x0 = rand(-10, W + 10);
+  const x0 = rand(-10, innerWidth + 10);
   const dur = (cls==='burst' ? rand(3.2,5) : rand(8,12)) / SPEED;
   gsap.set(el, { x:x0, y:0, rotation:rand(0,360) });
-  gsap.to(el, { y:H + 150, rotation:'+=' + rand(-260,260), duration:dur, ease:'none', onComplete:() => el.remove() });
+  gsap.to(el, { y:innerHeight + 150, rotation:'+=' + rand(-260,260), duration:dur, ease:'none', onComplete:() => el.remove() });
   gsap.to(el, { x:x0 + rand(-70,70), duration:dur/2, ease:'sine.inOut', yoyo:true, repeat:1 });
 }
-function shower(n, kinds, gap) { for (let i=0;i<n;i++) setTimeout(() => drop(pick(kinds), 'burst'), i*gap); }
-function startAmbient() { setInterval(() => { if (!document.hidden) drop(Math.random()<.75?'petal':'flower','ambient'); }, 1100); }
+const shower = (n, kinds, gap) => { for (let i=0;i<n;i++) setTimeout(() => drop(pick(kinds),'burst'), i*gap); };
+const startAmbient = () => setInterval(() => { if (!document.hidden) drop(Math.random()<.75?'petal':'flower','ambient'); }, 1100);
 
-/* ================= hearts ================= */
-function hearts(cx, cy, n=6, spread=50) {
-  const fx = $('fx');
+function hearts(cx, cy, n=6, spread=60) {
+  const box = $('hearts');
   for (let i=0;i<n;i++) {
-    const p = document.createElementNS(SVGNS,'path');
-    p.setAttribute('d', HEART);
-    p.setAttribute('fill', pick(['#a8323a','#c0404a','#d9666d']));
-    fx.appendChild(p);
-    gsap.fromTo(p, { x:cx + rand(-spread/3,spread/3), y:cy, scale:0, opacity:0 },
-      { x:'+=' + rand(-spread,spread), y:cy - rand(70,130), scale:rand(.45,.95), opacity:1,
-        duration:rand(1.5,2.1)/SPEED, delay:i*.1/SPEED, ease:'power1.out',
-        onComplete:() => gsap.to(p, { opacity:0, duration:.4, onComplete:() => p.remove() }) });
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerHTML = `<svg viewBox="-16 -13 32 26" width="100%" height="100%"><path d="M0,10 C-15,-1 -11,-12 0,-5 C11,-12 15,-1 0,10Z" fill="${pick(['#c0404a','#d9666d','#a8323a'])}"/></svg>`;
+    box.appendChild(h);
+    gsap.fromTo(h, { x:cx + rand(-spread/3,spread/3), y:cy, scale:.2, opacity:0 },
+      { x:'+=' + rand(-spread,spread), y:cy - rand(90,170), scale:rand(.9,1.6), opacity:1,
+        duration:rand(1.6,2.2)/SPEED, delay:i*.11/SPEED, ease:'power1.out',
+        onComplete:() => gsap.to(h, { opacity:0, duration:.4, onComplete:() => h.remove() }) });
   }
 }
 
-/* ================= captions ================= */
+/* camera over the 1408x768 picture */
+function cam(x, y, w, h) {
+  const V = $('photo'), cw = V.clientWidth, ch = V.clientHeight;
+  const s = Math.max(cw / w, ch / h);
+  let tx = cw/2 - (x + w/2) * s, ty = ch/2 - (y + h/2) * s;
+  tx = Math.min(0, Math.max(cw - 1408*s, tx)); ty = Math.min(0, Math.max(ch - 768*s, ty));
+  return { x:tx, y:ty, scale:s };
+}
+const SHOTS = {
+  me:    [490, 20, 300, 480],
+  chest: [505, 45, 270, 400],
+  both:  [470, 30, 480, 520],
+  her:   [720, 60, 240, 420],
+  end:   [380, 0, 640, 700],
+};
+const shot = (name, dur=1.6, ease='power2.inOut') => ({ x:() => cam(...SHOTS[name]).x, y:() => cam(...SHOTS[name]).y, scale:() => cam(...SHOTS[name]).scale, duration:dur, ease });
+
 const capEl = $('caption');
 function cap(tl, text) {
   tl.to(capEl, { opacity:0, y:-6, duration:.4, ease:'power1.in' })
@@ -352,19 +228,18 @@ function cap(tl, text) {
     .to(capEl, { opacity:1, y:0, duration:.6, ease:'power2.out' });
 }
 
-/* ================= knitting helpers ================= */
 const knitRect = $('knitRect'), needles = $('needles'), yarn = $('yarn');
 function updateNeedles() {
   const y = parseFloat(knitRect.getAttribute('y'));
   needles.setAttribute('transform', `translate(0,${y})`);
-  yarn.setAttribute('d', `M126,396 Q90,${(396+y)/2+50} 12,${y+4}`);
+  yarn.setAttribute('d', `M112,298 Q86,${(298+y)/2+40} 10,${y+4}`);
 }
 updateNeedles();
 
-/* ================= intro (after fonts load, so nothing jumps) ================= */
-const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]);
+const imgsReady = Promise.all(['p0','p1','p2'].map(id => { const im = $(id); return im.decode ? im.decode().catch(()=>{}) : Promise.resolve(); }));
+const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
 let btnPulse;
-fontsReady.then(() => {
+Promise.race([fontsReady, new Promise(r => setTimeout(r, 1500))]).then(() => {
   gsap.timeline({ delay:.15 })
     .to('.orn', { opacity:.8, duration:.8 })
     .fromTo('h1', { opacity:0, y:14 }, { opacity:1, y:0, duration:1, ease:'power2.out' }, '-=.5')
@@ -373,75 +248,69 @@ fontsReady.then(() => {
     .call(() => { btnPulse = gsap.to('#dateBtn', { scale:1.05, duration:1.1, ease:'sine.inOut', yoyo:true, repeat:-1 }); });
 });
 
-/* ================= the story ================= */
 let started = false;
-$('dateBtn').addEventListener('click', () => {
+$('dateBtn').addEventListener('click', async () => {
   if (started) return; started = true;
   if (btnPulse) btnPulse.kill();
 
-  const tl = gsap.timeline();
+  const tl = gsap.timeline({ paused:true });
   tl.to('#dateBtn', { scale:1.12, duration:.22, ease:'power2.out' })
     .to('#intro', { opacity:0, y:-24, duration:.7, ease:'power2.in' })
     .set('#intro', { display:'none' })
     .call(() => { shower(34, ['flower','wool','petal','flower'], 60); startAmbient(); })
     .set('#stage', { display:'flex' })
+    .call(() => gsap.set('#cam', cam(...SHOTS.me)))
     .to('#stage', { opacity:1, duration:.5 });
 
   cap(tl, 'Made this one by hand.');
-  tl.to({}, { duration:1.8 });
+  tl.to({}, { duration:1.6 });
 
-  // knit
   cap(tl, 'Took a few rows to get it right.');
   tl.to('#knit', { opacity:1, duration:.7 }, '<')
     .fromTo('#ghost', { strokeDashoffset:110 }, { strokeDashoffset:0, duration:6, ease:'none' }, '<')
-    .call(() => gsap.to('#needleInner', { rotation:6, svgOrigin:'0 0', yoyo:true, repeat:26, duration:.17, ease:'sine.inOut' }))
-    .to(knitRect, { attr:{ y:132, height:190 }, duration:5.2, ease:'none', onUpdate:updateNeedles })
+    .call(() => gsap.to('#needleInner', { rotation:6, svgOrigin:'0 0', yoyo:true, repeat:24, duration:.17, ease:'sine.inOut' }))
+    .to(knitRect, { attr:{ y:132, height:168 }, duration:4.8, ease:'none', onUpdate:updateNeedles })
     .to(['#needles','#yarn','#ghost'], { opacity:0, duration:.45 });
 
-  // initials
   cap(tl, 'Then your initials, so it’s clearly yours.');
-  tl.to('#initRect', { attr:{ width:60 }, duration:1.3, ease:'power1.inOut' }, '-=.2')
-    .to('#knit', { scale:1.04, svgOrigin:'0 230', duration:.3, yoyo:true, repeat:1, ease:'sine.inOut' })
-    .to({}, { duration:.9 });
+  tl.to('#initRect', { attr:{ width:30 }, duration:1.1, ease:'power1.inOut' }, '-=.2')
+    .to('#knit', { scale:1.04, svgOrigin:'0 220', duration:.3, yoyo:true, repeat:1, ease:'sine.inOut' })
+    .to({}, { duration:.7 });
 
-  // wearing
   cap(tl, 'Tried it on first. Purely for quality control.');
-  tl.to('#knit', { opacity:0, scale:.88, svgOrigin:'0 230', duration:.7, ease:'power2.in' }, '<')
-    .fromTo('#worn', { opacity:0, y:14 }, { opacity:1, y:0, duration:.8, ease:'power2.out' }, '-=.25')
-    .to('#wornBody', { rotation:1.8, svgOrigin:'0 437', yoyo:true, repeat:3, duration:.6, ease:'sine.inOut' })
-    .to({}, { duration:.4 });
+  tl.to('#scene', { opacity:0, scale:.92, transformOrigin:'50% 50%', duration:.7, ease:'power2.in' }, '<')
+    .fromTo('#photo', { opacity:0, scale:.96 }, { opacity:1, scale:1, duration:1, ease:'power2.out' }, '-=.2')
+    .to('#nsMe', { opacity:1, duration:.6 }, '-=.3')
+    .to('#cam', shot('chest', 3.4, 'sine.inOut'), '<')
+    .to({}, { duration:.2 });
 
-  // hug
   cap(tl, 'Held onto it a little longer than I needed to.');
-  tl.to('#worn', { opacity:0, duration:.6 }, '<')
-    .fromTo('#hug', { opacity:0 }, { opacity:1, duration:.7 }, '-=.15')
-    .call(() => hearts(52, 236, 5, 22))
-    .to('#hugBody', { scale:.97, svgOrigin:'0 240', yoyo:true, repeat:3, duration:.5, ease:'sine.inOut' })
-    .to({}, { duration:.5 });
+  tl.to('#p0', { opacity:1, duration:.9 }, '<')
+    .to('#nsMe', { opacity:0, duration:.5 }, '<')
+    .set('#fold', { x:572, y:268, scale:.6, rotation:-4, transformOrigin:'50% 50%' })
+    .to('#fold', { opacity:1, scale:1, duration:.7, ease:'back.out(1.6)' })
+    .call(() => hearts(640, 280, 6, 60))
+    .to('#fold', { scale:.93, duration:.42, yoyo:true, repeat:3, ease:'sine.inOut' })
+    .to({}, { duration:.3 });
 
-  // give
   cap(tl, 'Anyway. It’s yours now.');
-  tl.to('#hug', { opacity:0, duration:.6 }, '<')
-    .to('#give', { opacity:1, duration:.8 }, '-=.15')
-    .to(['#lblMe','#lblYou'], { opacity:1, duration:.5 }, '-=.35')
-    .set('#gift', { x:-33, y:228 })
-    .to('#gift', { opacity:1, duration:.35 })
-    .to('#gift', { keyframes:[
-        { x:2, y:196, duration:.8, ease:'power1.out' },
-        { x:38, y:228, duration:.8, ease:'power1.in' } ] })
-    .to('#gift', { scale:1.15, svgOrigin:'38 228', duration:.18, yoyo:true, repeat:1 })
-    .to('#gift', { opacity:0, duration:.45 })
-    .to('#herShirt', { opacity:0, duration:.8 }, '<')
-    .to('#herSweater', { opacity:1, duration:.8 }, '<')
-    .to('#meGive', { opacity:0, duration:.8 }, '<')
-    .to('#meAfter', { opacity:1, duration:.8 }, '<')
-    .call(() => { hearts(140, 236, 6, 22); shower(18, ['flower','petal'], 80); });
+  tl.to('#cam', shot('both', 1.5), '<')
+    .to('#fold', { keyframes:[
+        { x:705, y:200, rotation:6, duration:.8, ease:'power1.out' },
+        { x:815, y:250, rotation:0, scale:.8, duration:.8, ease:'power1.in' } ] })
+    .to('#fold', { opacity:0, scale:.5, duration:.45 })
+    .to('#p2', { opacity:1, duration:1 }, '<')
+    .to('#nsHer', { opacity:1, duration:.6 }, '-=.3')
+    .call(() => { hearts(860, 240, 7, 60); shower(16, ['flower','petal'], 90); })
+    .to('#cam', shot('her', 2.2, 'sine.inOut'), '-=.4');
 
-  // finale
-  tl.to(capEl, { opacity:0, duration:.5 }, '+=.3')
-    .fromTo('#final', { opacity:0, y:10 }, { opacity:1, y:0, duration:1, ease:'power2.out' });
+  tl.to(capEl, { opacity:0, duration:.5 })
+    .to('#cam', shot('end', 2.4, 'power2.inOut'), '<')
+    .fromTo('#final', { opacity:0, y:10 }, { opacity:1, y:0, duration:1, ease:'power2.out' }, '-=1.4');
 
   tl.timeScale(SPEED);
+  await Promise.race([imgsReady, new Promise(r => setTimeout(r, 2500))]);
+  tl.play();
 });
 
 $('again').addEventListener('click', () => location.reload());
