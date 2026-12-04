@@ -97,7 +97,6 @@
           <stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
         </linearGradient>
         <clipPath id="knitClip"><rect id="knitRect" x="-130" y="300" width="260" height="0"/></clipPath>
-        <clipPath id="initClip"><rect id="initRect" x="14" y="166" width="0" height="20"/></clipPath>
       </defs>
       <g id="knit" opacity="0">
         <path id="ghost" d="M-48,150 L-24,140 Q0,157 24,140 L48,150 L96,186 L82,210 L54,192 L54,296 L-54,296 L-54,192 L-82,210 L-96,186 Z"
@@ -108,9 +107,6 @@
           <path d="M96,186 L82,210 L76,206 L90,182 Z M-96,186 L-82,210 L-76,206 L-90,182 Z" fill="#6e4329"/>
           <rect x="-54" y="282" width="108" height="14" fill="url(#ribPat)"/>
           <path d="M-24,140 Q0,160 24,140" stroke="#6e4329" stroke-width="6" fill="none" stroke-linecap="round"/>
-        </g>
-        <g clip-path="url(#initClip)">
-          <text x="28" y="181" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#cf2f3c">NS</text>
         </g>
         <g id="needles" transform="translate(0,300)">
           <g id="needleInner">
@@ -132,8 +128,6 @@
         <img id="p1" src="me-sweater.jpg" alt="">
         <img id="p0" src="couple.jpg" alt="">
         <img id="p2" src="her-sweater.jpg" alt="">
-        <div class="ns" id="nsMe" style="left:702px;top:226px">NS</div>
-        <div class="ns" id="nsHer" style="left:868px;top:286px;font-size:15px">NS</div>
         <svg id="fold" viewBox="0 0 118 104">
           <defs>
             <pattern id="fk" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#8b5a3c"/><path d="M0,1 L3.5,6 L7,1" stroke="#77492f" stroke-width="1.3" fill="none"/></pattern>
@@ -145,7 +139,6 @@
           <path d="M40,3 Q59,20 78,3" stroke="#6e4329" stroke-width="5" fill="none" stroke-linecap="round"/>
           <rect x="3" y="84" width="112" height="17" rx="4" fill="url(#fr)"/>
           <rect x="3" y="3" width="112" height="98" rx="10" fill="url(#fs)"/>
-          <text x="88" y="58" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="600" font-size="13" fill="#cf2f3c">NS</text>
         </svg>
         <div id="hearts"></div>
       </div>
@@ -154,7 +147,7 @@
 
   <div id="final">
     <h2>Happy <em>December 3rd</em></h2>
-    <p>For the cold days ahead.<br>Initials on it, so nobody else can claim it.</p>
+    <p>For the cold days ahead.<br>Stay warm, and keep this one close.</p>
     <button id="again">watch again</button>
   </div>
 </section>
@@ -272,21 +265,17 @@ $('dateBtn').addEventListener('click', async () => {
     .to(knitRect, { attr:{ y:132, height:168 }, duration:4.8, ease:'none', onUpdate:updateNeedles })
     .to(['#needles','#yarn','#ghost'], { opacity:0, duration:.45 });
 
-  cap(tl, 'Then your initials, so it’s clearly yours.');
-  tl.to('#initRect', { attr:{ width:30 }, duration:1.1, ease:'power1.inOut' }, '-=.2')
-    .to('#knit', { scale:1.04, svgOrigin:'0 220', duration:.3, yoyo:true, repeat:1, ease:'sine.inOut' })
+  tl.to('#knit', { scale:1.04, svgOrigin:'0 220', duration:.3, yoyo:true, repeat:1, ease:'sine.inOut' })
     .to({}, { duration:.7 });
 
   cap(tl, 'Tried it on first. Purely for quality control.');
   tl.to('#scene', { opacity:0, scale:.92, transformOrigin:'50% 50%', duration:.7, ease:'power2.in' }, '<')
     .fromTo('#photo', { opacity:0, scale:.96 }, { opacity:1, scale:1, duration:1, ease:'power2.out' }, '-=.2')
-    .to('#nsMe', { opacity:1, duration:.6 }, '-=.3')
     .to('#cam', shot('chest', 3.4, 'sine.inOut'), '<')
     .to({}, { duration:.2 });
 
   cap(tl, 'Held onto it a little longer than I needed to.');
   tl.to('#p0', { opacity:1, duration:.9 }, '<')
-    .to('#nsMe', { opacity:0, duration:.5 }, '<')
     .set('#fold', { x:572, y:268, scale:.6, rotation:-4, transformOrigin:'50% 50%' })
     .to('#fold', { opacity:1, scale:1, duration:.7, ease:'back.out(1.6)' })
     .call(() => hearts(640, 280, 6, 60))
@@ -300,7 +289,6 @@ $('dateBtn').addEventListener('click', async () => {
         { x:815, y:250, rotation:0, scale:.8, duration:.8, ease:'power1.in' } ] })
     .to('#fold', { opacity:0, scale:.5, duration:.45 })
     .to('#p2', { opacity:1, duration:1 }, '<')
-    .to('#nsHer', { opacity:1, duration:.6 }, '-=.3')
     .call(() => { hearts(950, 330, 6, 35); shower(16, ['flower','petal'], 90); })
     .to('#cam', shot('her', 2.2, 'sine.inOut'), '-=.4');
 
